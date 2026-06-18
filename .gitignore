@@ -1,0 +1,15 @@
+# Node
+node/node_modules/
+node/dist/
+node/.env
+
+# Python
+python/__pycache__/
+python/.pytest_cache/
+python/*.egg-info/
+python/.venv/
+python/.env
+**/*.pyc
+
+# OS
+.DS_Store
