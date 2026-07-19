@@ -2,6 +2,29 @@
 
 Wrap any AI client for DORA-compliant behavioral auditing with one line.
 
+## Qwen / Alibaba Cloud Model Studio
+
+Eudora works with Qwen Cloud via Alibaba Cloud Model Studio's OpenAI-compatible API. Use `wrapOpenAI` with a Qwen-configured client:
+
+```javascript
+import OpenAI from 'openai'
+import { wrapOpenAI } from '@eudora/sdk'
+
+const qwenClient = new OpenAI({
+  apiKey: process.env.DASHSCOPE_API_KEY,
+  baseURL: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+})
+
+const client = wrapOpenAI(qwenClient, { proxyKey: 'eudora-proxy-...' })
+
+const response = await client.chat.completions.create({
+  model: 'qwen-plus',
+  messages: [{ role: 'user', content: 'Analyze this procurement request.' }]
+})
+```
+
+All interactions are automatically logged to the Nexus Audit and subject to scope violation detection.
+
 ## Node.js
 
 ```bash
